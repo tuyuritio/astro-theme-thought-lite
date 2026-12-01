@@ -93,6 +93,7 @@ const emojis = [
 	{ code: ":rage:", icon: "😡" }
 ];
 
+const emojiID = $props.id();
 let textarea: HTMLTextAreaElement | null = $state(null);
 
 /**
@@ -342,15 +343,15 @@ onMount(() => {
 				{/if}
 			</article>
 			<section class="flex items-center gap-2">
-				<figure class="relative flex items-center group/pop">
-					<figcaption class="contents"><Icon name="lucide--smile" /></figcaption>
-					<ul class="absolute bottom-full -start-3 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 mb-1 border-2 border-weak rounded-sm py-2 px-3 bg-background shadow-md pop">
+				<div class="emoji flex items-center">
+					<button type="button" popovertarget={emojiID} aria-label="Emoji"><Icon name="lucide--smile" /></button>
+					<ul id={emojiID} popover="auto" class="flex-wrap sm:flex-nowrap items-center justify-center gap-2 max-w-[calc(100vw-2rem)] border-2 border-weak rounded-sm py-2 px-3 bg-background text-primary shadow-md">
 						{#each emojis as emoji}
-							<button type="button" onclick={() => insertEmoji(emoji.code)}>{emoji.icon}</button>
+							<li class="flex items-center"><button type="button" popovertarget={emojiID} popovertargetaction="hide" onclick={() => insertEmoji(emoji.code)}>{emoji.icon}</button></li>
 						{/each}
-						<a href="https://github.com/ikatyang/emoji-cheat-sheet?tab=readme-ov-file#table-of-contents" target="_blank">…</a>
+						<li class="flex items-center"><a href="https://github.com/ikatyang/emoji-cheat-sheet?tab=readme-ov-file#table-of-contents" target="_blank" rel="noopener noreferrer">…</a></li>
 					</ul>
-				</figure>
+				</div>
 				<label class="flex items-center cursor-pointer group/icon" tabindex="-1"><Icon name="lucide--file-search" title={t("comment.preview.name")} /><input type="checkbox" aria-label={t("comment.preview.name")} class="switch" bind:checked={preview}></label>
 				<div class="grow"></div>
 
@@ -393,3 +394,54 @@ onMount(() => {
 		</fieldset>
 	</div>
 </main>
+
+<style>
+.emoji [popover] {
+	position: fixed;
+	z-index: 2000;
+	display: flex;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition:
+		opacity 150ms ease,
+		visibility 150ms ease,
+		overlay 150ms ease;
+	transition-behavior: allow-discrete;
+
+	&:popover-open {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+
+		@starting-style {
+			opacity: 0;
+		}
+	}
+}
+
+@supports (anchor-name: --anchor-emoji) and (position-area: block-start span-inline-end) {
+	.emoji {
+		anchor-scope: --anchor-emoji;
+
+		> button {
+			anchor-name: --anchor-emoji;
+		}
+
+		[popover] {
+			inset: auto;
+			position-anchor: --anchor-emoji;
+			position-area: block-start span-inline-end;
+			margin-block-end: 0.25rem;
+			margin-inline-start: -0.75rem;
+			position-try-fallbacks: flip-block, flip-inline;
+		}
+	}
+}
+
+@supports not ((anchor-name: --anchor-emoji) and (position-area: block-start span-inline-end)) {
+	.emoji [popover] {
+		margin: auto;
+	}
+}
+</style>
