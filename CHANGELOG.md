@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.2](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.1...v1.3.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **comment:** use native popover for emoji picker ([f3c339b](https://github.com/tuyuritio/astro-theme-thought-lite/commit/f3c339b7c4804a8ec79c4ce74498908a98b33dbf))
+
 ## [1.3.1](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.0...v1.3.1) (2026-11-26)
 
 
