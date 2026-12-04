@@ -5,6 +5,7 @@ import gfm from "remark-gfm";
 import ins from "remark-ins";
 import emoji from "remark-gemoji";
 import math from "remark-math";
+import mathDisplay from "@tuyuritio/remark-math-display";
 import rehype from "remark-rehype";
 import sanitize, { defaultSchema } from "rehype-sanitize";
 import links from "rehype-external-links";
@@ -27,6 +28,7 @@ export default unified()
 	.use(ins)
 	.use(emoji)
 	.use(math)
+	.use(mathDisplay)
 	.use(rehype)
 	.use(sanitize, schema)
 	.use(links, { target: "_blank", rel: ["nofollow", "noopener", "noreferrer"] })

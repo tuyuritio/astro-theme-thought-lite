@@ -6,6 +6,7 @@ import parse from "remark-parse";
 import GFM from "remark-gfm";
 import ins from "remark-ins";
 import mark from "remark-flexible-markers";
+import mathDisplay from "@tuyuritio/remark-math-display";
 import spoiler from "@tuyuritio/remark-spoiler";
 import CJK from "remark-cjk-friendly";
 import CJKStrikethrough from "remark-cjk-friendly-gfm-strikethrough";
@@ -33,6 +34,7 @@ export default unified()
 	.use(ruby)
 	.use(attr)
 	.use(math)
+	.use(mathDisplay)
 	.use(gemoji)
 	.use(footnote)
 	.use(abbr)

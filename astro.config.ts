@@ -17,6 +17,7 @@ import CJKStrikethrough from "remark-cjk-friendly-gfm-strikethrough";
 import ruby from "@tuyuritio/remark-ruby";
 import attr from "@tuyuritio/remark-attribute";
 import math from "remark-math";
+import mathDisplay from "@tuyuritio/remark-math-display";
 import gemoji from "remark-gemoji";
 import footnote from "remark-footnotes-extra";
 import abbr from "@tuyuritio/remark-abbreviation";
@@ -67,6 +68,7 @@ export default defineConfig({
 				ruby,
 				attr,
 				math,
+				mathDisplay,
 				gemoji,
 				footnote,
 				abbr,
