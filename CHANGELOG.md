@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.3](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.2...v1.3.3) (2026-12-04)
+
+
+### Bug Fixes
+
+* **markdown:** support inline $$...$$ display math ([4c06e63](https://github.com/tuyuritio/astro-theme-thought-lite/commit/4c06e63f2b9c371c3c823a503253cd9aa53e2a24)), closes [#123](https://github.com/tuyuritio/astro-theme-thought-lite/issues/123)
+
 ## [1.3.2](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.1...v1.3.2) (2026-12-01)
 
 
