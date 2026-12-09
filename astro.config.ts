@@ -91,8 +91,8 @@ export default defineConfig({
 				[anchor, { behavior: "wrap" }],
 				[links, { target: "_blank", rel: ["nofollow", "noopener", "noreferrer"] }],
 				katex,
-				figure as RehypePlugin,
-				wrapper as RehypePlugin,
+				figure,
+				wrapper,
 				sectionize as RehypePlugin
 			],
 			smartypants: false
