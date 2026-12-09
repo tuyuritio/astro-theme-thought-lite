@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.3...v1.3.4) (2026-12-09)
+
+
+### Miscellaneous Chores
+
+* **dependencies:** update packages ([1d1dc62](https://github.com/tuyuritio/astro-theme-thought-lite/commit/1d1dc62b8a959df3ce6a0604415d7bfbc97fb365))
+
 ## [1.3.3](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.2...v1.3.3) (2026-12-04)
 
 
