@@ -1,6 +1,4 @@
 // Import translation files for different locales
-import config from "$config";
-import { type LocalizedText, resolveLocalized } from "$lib/config";
 import en from "./en/index.yaml";
 import enScript from "./en/script.yaml";
 import enLinkroll from "./en/linkroll.yaml";
@@ -107,12 +105,4 @@ export default function i18nit(
 	}
 
 	return t;
-}
-
-/**
- * Resolve a localized site config value (`title`, `prologue`, `description`, etc.) for the target locale.
- * Falls back to `config.i18n.defaultLocale`, then the first non-empty translation, or an empty string.
- */
-export function localize(value: LocalizedText<typeof config.i18n.locales> | undefined, locale: string = config.i18n.defaultLocale): string {
-	return resolveLocalized(value, locale, config.i18n.defaultLocale);
 }

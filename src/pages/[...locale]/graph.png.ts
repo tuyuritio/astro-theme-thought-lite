@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import config from "$config";
-import { localize } from "$i18n";
 import graph from "$graph/default";
 
 export async function getStaticPaths() {
@@ -15,9 +14,9 @@ export const GET: APIRoute = async ({ params }) => {
 	const locale = params.locale || config.i18n.defaultLocale;
 	const image = await graph({
 		locale,
-		title: localize(config.title, locale),
+		title: config.title[locale],
 		author: config.author.name,
-		description: localize(config.description, locale)
+		description: config.description[locale]
 	});
 
 	return new Response(new Uint8Array(image), { headers: { "Content-Type": "image/png" } });

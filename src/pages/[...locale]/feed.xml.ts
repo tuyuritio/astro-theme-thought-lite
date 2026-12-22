@@ -4,7 +4,7 @@ import { type CollectionEntry, getCollection, render } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { Feed } from "feed";
 import config, { monolocale } from "$config";
-import i18nit, { localize } from "$i18n";
+import i18nit from "$i18n";
 
 export async function getStaticPaths() {
 	// Create path for each locale, omitting default locale from URL
@@ -22,8 +22,8 @@ export const GET: APIRoute = async ({ params }) => {
 
 	// Initialize feed with site metadata and configuration
 	const feed = new Feed({
-		title: localize(config.title, language),
-		description: localize(config.description, language),
+		title: config.title[language],
+		description: config.description[language],
 		author: config.author,
 		// Handle copyright based on license type - CC0 has special formatting
 		copyright:

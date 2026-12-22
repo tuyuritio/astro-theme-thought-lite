@@ -13,17 +13,17 @@ export type Section = "note" | "jotting";
 /**
  * Text that can be a single string or a per-locale translation map
  */
-export type LocalizedText<Locales extends readonly string[] = readonly string[]> = string | Partial<Record<Locales[number], string>>;
+type Localized<Locale extends string, Default extends Locale> = string | (Record<Default, string> & Partial<Record<Locale, string>>);
 
-interface SiteConfigOptions<Locales extends readonly string[] = readonly string[]> {
+interface SiteConfigOptions<Locales extends string[], Default extends Locales[number]> {
 	/** Site URL */
 	site: string;
 
 	/** Site Title (plain string or per-locale map) */
-	title: LocalizedText<Locales>;
+	title: Localized<Locales[number], Default>;
 
 	/** Site Prologue (plain string or per-locale map) */
-	prologue?: LocalizedText<Locales>;
+	prologue?: Localized<Locales[number], Default>;
 
 	/** Author Information */
 	author: {
@@ -38,7 +38,7 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
 	};
 
 	/** Site Description (plain string or per-locale map) */
-	description: LocalizedText<Locales>;
+	description: Localized<Locales[number], Default>;
 
 	/** Creative Commons License Configuration */
 	copyright: {
@@ -58,7 +58,7 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
 		locales: Locales;
 
 		/** Default Locale (must be one of the locales) */
-		defaultLocale: Locales[number];
+		defaultLocale: Default;
 	};
 
 	/** Pagination Configuration */
@@ -133,32 +133,26 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
  * @param config - Site configuration options
  * @returns The validated site configuration
  */
-export default function siteConfig<const Locales extends string[]>(config: SiteConfigOptions<Locales>): SiteConfigOptions<Locales> {
+export default function siteConfig<const Locales extends string[], const Default extends Locales[number]>(
+	config: SiteConfigOptions<Locales, Default>
+) {
 	// Validate that `site` is a well-formed absolute URL at startup
 	new URL(config.site);
-	return config;
-}
 
-/**
- * Resolve a potentially localized configuration text value for the given locale.
- * Falls back to `defaultLocale`, then the first non-empty translation, or an empty string.
- * @param value - Plain string or per-locale map
- * @param locale - Target locale code
- * @param defaultLocale - Fallback locale code
- * @returns Resolved string value
- */
-export function resolveLocalized<Locales extends readonly string[]>(
-	value: LocalizedText<Locales> | undefined,
-	locale: string,
-	defaultLocale: string
-): string {
-	if (!value) return "";
-	if (typeof value === "string") return value;
-	const record = value as Record<string, string | undefined>;
-	const pick = (key: string) => (Object.hasOwn(record, key) && typeof record[key] === "string" ? record[key] : "");
-	return (
-		pick(locale) || pick(defaultLocale) || Object.values(record).find((item): item is string => typeof item === "string" && item.length > 0) || ""
-	);
+	const localize = (value: Localized<Locales[number], Default>): Record<string, string> =>
+		Object.fromEntries(
+			config.i18n.locales.map((locale: Locales[number]) => [
+				locale,
+				typeof value === "string" ? value : value[locale] || value[config.i18n.defaultLocale]
+			])
+		);
+
+	return {
+		...config,
+		title: localize(config.title),
+		description: localize(config.description),
+		prologue: config.prologue !== undefined ? localize(config.prologue) : undefined
+	};
 }
 
 interface OAuthProviderOption {
