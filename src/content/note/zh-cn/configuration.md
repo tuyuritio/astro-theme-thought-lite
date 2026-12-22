@@ -14,12 +14,12 @@ toc: true
 | 配置项 | 类型 | 描述 |
 |:- |:- |:- |
 | `site` | `string` | 站点 URL。 |
-| `title` | `string` | 站点标题。 |
-| `prologue` | `string` | 首页标语；支持 `\n` 换行。 |
+| `title` | `string \| Record<locale, string>` | 站点标题；支持按语言映射（详见[国际化配置指南](internationalization)）。 |
+| `prologue` | `string \| Record<locale, string>` | 首页标语；支持 `\n` 换行与按语言映射（详见[国际化配置指南](internationalization)）。 |
 | `author.name` | `string` | 作者名称。 |
 | `author.email` | `string` | 作者邮箱。 |
 | `author.link` | `string` | 作者个人主页链接。 |
-| `description` | `string` | 站点描述。 |
+| `description` | `string \| Record<locale, string>` | 站点描述；支持按语言映射（详见[国际化配置指南](internationalization)）。 |
 | `copyright.type` | `CCLicenseType` | [Creative Commons 4.0](https://creativecommons.org/chooser/) 许可类型。 |
 | `copyright.year` | `string` | 版权年份或年份范围。 |
 | `timezone` | `string` | 站点显示时区，参考[时区列表](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)。 |

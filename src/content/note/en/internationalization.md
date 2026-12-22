@@ -162,3 +162,28 @@ const fonts: Record<string, string> = {
   tlh: "https://....otf"
 };
 ```
+
+### 5. Update Site Metadata Translations
+
+If `title`, `prologue`, or `description` in `site.config.ts` uses a per-locale map, add an entry for the new locale.
+
+## Site Metadata Localization
+
+`title`, `prologue`, and `description` in `site.config.ts` accept either a plain string or a per-locale mapping object:
+
+```ts
+export default siteConfig({
+  title: "ThoughtLite",
+  prologue: {
+    en: "If you need a website\nthat loads fast and has great SEO, then Astro is for you.",
+    "zh-cn": "如果你需要一个\n加载迅速、SEO 友好的网站，Astro 正是为你准备的。"
+  },
+  description: {
+    en: "A modern Astro theme focused on content creation.",
+    "zh-cn": "一个专注于内容创作的现代 Astro 主题。"
+  }
+});
+```
+
+- When using a per-locale map, lookup follows `locale → defaultLocale → first defined → ""` (empty strings also fall back).
+- Default Open Graph images are generated per locale (`/graph.png` for the default locale and `/<locale>/graph.png` for other locales) using the localized `title` and `description`.

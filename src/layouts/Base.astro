@@ -1,5 +1,6 @@
 ---
 import config, { comment } from "$config";
+import { localize } from "$i18n";
 import App from "$layouts/App.astro";
 import Header from "$layouts/header/Header.astro";
 import Footer from "$layouts/Footer.astro";
@@ -8,8 +9,9 @@ import "$styles/global.css";
 import "$styles/markdown.css";
 import "medium-zoom/dist/style.css";
 
-const { locale = config.i18n.defaultLocale, title: subtitle, description = config.description, article } = Astro.props;
-const title = config.title;
+const { locale = config.i18n.defaultLocale, title: subtitle, description: customDescription, article } = Astro.props;
+const title = localize(config.title, locale);
+const description = customDescription ?? localize(config.description, locale);
 ---
 
 <script>

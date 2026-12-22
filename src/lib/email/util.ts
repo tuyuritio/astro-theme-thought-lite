@@ -2,7 +2,7 @@ import { site } from "astro:config/client";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import config from "$config";
 import { AESEncryption } from "$lib/token";
-import i18nit from "$i18n";
+import i18nit, { localize } from "$i18n";
 import { render, send } from "./index";
 
 const env = import.meta.env;
@@ -38,7 +38,7 @@ export default async function sendEmail(
 	if (payload.html) {
 		payload.html = render("main", {
 			language: locale,
-			title: config.title,
+			title: localize(config.title, locale),
 			site,
 			logo: new URL("/favicon-96x96.png", site),
 			body: payload.html,

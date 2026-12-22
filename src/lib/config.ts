@@ -10,15 +10,20 @@ type CCLicenseType = "CC0 1.0" | "CC BY 4.0" | "CC BY-SA 4.0" | "CC BY-NC 4.0" |
  */
 export type Section = "note" | "jotting";
 
+/**
+ * Text that can be a single string or a per-locale translation map
+ */
+export type LocalizedText<Locales extends readonly string[] = readonly string[]> = string | Partial<Record<Locales[number], string>>;
+
 interface SiteConfigOptions<Locales extends readonly string[] = readonly string[]> {
 	/** Site URL */
 	site: string;
 
-	/** Site Title */
-	title: string;
+	/** Site Title (plain string or per-locale map) */
+	title: LocalizedText<Locales>;
 
-	/** Site Prologue */
-	prologue?: string;
+	/** Site Prologue (plain string or per-locale map) */
+	prologue?: LocalizedText<Locales>;
 
 	/** Author Information */
 	author: {
@@ -32,8 +37,8 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
 		link?: string;
 	};
 
-	/** Site Description */
-	description: string;
+	/** Site Description (plain string or per-locale map) */
+	description: LocalizedText<Locales>;
 
 	/** Creative Commons License Configuration */
 	copyright: {
@@ -132,6 +137,28 @@ export default function siteConfig<const Locales extends string[]>(config: SiteC
 	// Validate that `site` is a well-formed absolute URL at startup
 	new URL(config.site);
 	return config;
+}
+
+/**
+ * Resolve a potentially localized configuration text value for the given locale.
+ * Falls back to `defaultLocale`, then the first non-empty translation, or an empty string.
+ * @param value - Plain string or per-locale map
+ * @param locale - Target locale code
+ * @param defaultLocale - Fallback locale code
+ * @returns Resolved string value
+ */
+export function resolveLocalized<Locales extends readonly string[]>(
+	value: LocalizedText<Locales> | undefined,
+	locale: string,
+	defaultLocale: string
+): string {
+	if (!value) return "";
+	if (typeof value === "string") return value;
+	const record = value as Record<string, string | undefined>;
+	const pick = (key: string) => (Object.hasOwn(record, key) && typeof record[key] === "string" ? record[key] : "");
+	return (
+		pick(locale) || pick(defaultLocale) || Object.values(record).find((item): item is string => typeof item === "string" && item.length > 0) || ""
+	);
 }
 
 interface OAuthProviderOption {

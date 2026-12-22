@@ -33,7 +33,7 @@ const route = Astro.url.pathname.slice(`/${locale === config.i18n.defaultLocale 
 		<meta property="og:site_name" content={title}>
 		<meta property="og:locale" content={locale.replace(/-(\w+)/, (_: any, region: string) => `_${region.toUpperCase()}`)}>
 
-		<meta property="og:image" content={article ? new URL(`${Astro.url.pathname}/graph.png`, config.site) : new URL("graph.png", config.site)}>
+		<meta property="og:image" content={article ? new URL(`${Astro.url.pathname}/graph.png`, config.site) : new URL(getRelativeLocaleUrl(locale, "/graph.png"), config.site)}>
 		<meta property="og:image:alt" content={title}>
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
