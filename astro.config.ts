@@ -152,7 +152,7 @@ export default defineConfig({
 			provider: fontProviders.fontsource(),
 			weights: [100],
 			display: "block",
-			fallbacks: ["Apple Chancery", "Segoe Script", "cursive"],
+			fallbacks: ["Apple Chancery", "Segoe Script"],
 			cssVariable: "--font-playwrite-mx"
 		},
 		{
