@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.4.0](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.3...v1.4.0) (2026-12-23)
+
+
+### Features
+
+* **i18n:** support localized site metadata ([a1e4981](https://github.com/tuyuritio/astro-theme-thought-lite/commit/a1e498143a015d46b895a2c38a5e5628c1ee8658))
+* **i18n:** support localized site metadata ([d190ec6](https://github.com/tuyuritio/astro-theme-thought-lite/commit/d190ec6d3d20098a3f0f02afe600c767249cad0c))
+
+
+### Bug Fixes
+
+* **fonts:** fix cursive fallback chain for CJK characters ([e9942d1](https://github.com/tuyuritio/astro-theme-thought-lite/commit/e9942d1c49b5b22337f0c670cfb41f19cd4356dc))
+
+
+### Miscellaneous Chores
+
+* **dependencies:** update packages ([1d1dc62](https://github.com/tuyuritio/astro-theme-thought-lite/commit/1d1dc62b8a959df3ce6a0604415d7bfbc97fb365))
+
 ## [1.3.3](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.2...v1.3.3) (2026-12-04)
 
 
