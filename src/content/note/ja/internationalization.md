@@ -184,6 +184,3 @@ export default siteConfig({
   }
 });
 ```
-
-- 言語ごとのマップを使用する場合、`defaultLocale` に対応するエントリが必須です。未定義または空文字列のエントリは `defaultLocale` にフォールバックします（`locale → defaultLocale`）。
-- デフォルトの Open Graph 画像は、各言語の `title` と `description` を用いて言語ごとに生成されます（デフォルト言語は `/graph.png`、その他の言語は `/<locale>/graph.png`）。

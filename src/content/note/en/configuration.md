@@ -14,12 +14,12 @@ The theme's custom configuration is located in the `site.config.ts` file in the 
 | Configuration Item | Type | Description |
 |:- |:- |:- |
 | `site` | `string` | Site URL. |
-| `title` | `string \| Record<locale, string>` | Site title; supports per-locale maps (see [Internationalization Configuration Guide](internationalization)). |
-| `prologue` | `string \| Record<locale, string>` | Homepage slogan; supports `\n` for line breaks and per-locale maps (see [Internationalization Configuration Guide](internationalization)). |
+| `title` | `string \| Record<locale, string>` | Site title. |
+| `prologue` | `string \| Record<locale, string>` | Homepage slogan; supports `\n` for line breaks. |
 | `author.name` | `string` | Author name. |
 | `author.email` | `string` | Author email. |
 | `author.link` | `string` | Author's personal homepage link. |
-| `description` | `string \| Record<locale, string>` | Site description; supports per-locale maps (see [Internationalization Configuration Guide](internationalization)). |
+| `description` | `string \| Record<locale, string>` | Site description. |
 | `copyright.type` | `CCLicenseType` | [Creative Commons 4.0](https://creativecommons.org/chooser/) license type. |
 | `copyright.year` | `string` | Copyright year or year range. |
 | `timezone` | `string` | Site display timezone, refer to [Timezone List](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List). |

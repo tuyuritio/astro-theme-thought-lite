@@ -184,6 +184,3 @@ export default siteConfig({
   }
 });
 ```
-
-- 使用按语言映射的对象时，必须提供 `defaultLocale` 对应的条目；缺失或空字符串会回退至 `defaultLocale`（`locale → defaultLocale`）。
-- 默认 Open Graph 图片会使用对应语言的 `title` 和 `description` 按语言分别生成（默认语言位于 `/graph.png`，其他语言位于 `/<locale>/graph.png`）。
