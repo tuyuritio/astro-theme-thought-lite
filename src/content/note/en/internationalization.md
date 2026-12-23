@@ -185,5 +185,5 @@ export default siteConfig({
 });
 ```
 
-- When using a per-locale map, lookup follows `locale → defaultLocale → first defined → ""` (empty strings also fall back).
+- When using a per-locale map, an entry for `defaultLocale` is required; missing or empty entries fall back to `defaultLocale` (`locale → defaultLocale`).
 - Default Open Graph images are generated per locale (`/graph.png` for the default locale and `/<locale>/graph.png` for other locales) using the localized `title` and `description`.
