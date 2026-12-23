@@ -10,15 +10,20 @@ type CCLicenseType = "CC0 1.0" | "CC BY 4.0" | "CC BY-SA 4.0" | "CC BY-NC 4.0" |
  */
 export type Section = "note" | "jotting";
 
-interface SiteConfigOptions<Locales extends readonly string[] = readonly string[]> {
+/**
+ * Text that can be a single string or a per-locale translation map
+ */
+type Localized<Locale extends string, Default extends Locale> = string | (Record<Default, string> & Partial<Record<Locale, string>>);
+
+interface SiteConfigOptions<Locales extends string[], Default extends Locales[number]> {
 	/** Site URL */
 	site: string;
 
-	/** Site Title */
-	title: string;
+	/** Site Title (plain string or per-locale map) */
+	title: Localized<Locales[number], Default>;
 
-	/** Site Prologue */
-	prologue?: string;
+	/** Site Prologue (plain string or per-locale map) */
+	prologue?: Localized<Locales[number], Default>;
 
 	/** Author Information */
 	author: {
@@ -32,8 +37,8 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
 		link?: string;
 	};
 
-	/** Site Description */
-	description: string;
+	/** Site Description (plain string or per-locale map) */
+	description: Localized<Locales[number], Default>;
 
 	/** Creative Commons License Configuration */
 	copyright: {
@@ -53,7 +58,7 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
 		locales: Locales;
 
 		/** Default Locale (must be one of the locales) */
-		defaultLocale: Locales[number];
+		defaultLocale: Default;
 	};
 
 	/** Pagination Configuration */
@@ -128,10 +133,26 @@ interface SiteConfigOptions<Locales extends readonly string[] = readonly string[
  * @param config - Site configuration options
  * @returns The validated site configuration
  */
-export default function siteConfig<const Locales extends string[]>(config: SiteConfigOptions<Locales>): SiteConfigOptions<Locales> {
+export default function siteConfig<const Locales extends string[], const Default extends Locales[number]>(
+	config: SiteConfigOptions<Locales, Default>
+) {
 	// Validate that `site` is a well-formed absolute URL at startup
 	new URL(config.site);
-	return config;
+
+	const localize = (value: Localized<Locales[number], Default>): Record<string, string> =>
+		Object.fromEntries(
+			config.i18n.locales.map((locale: Locales[number]) => [
+				locale,
+				typeof value === "string" ? value : value[locale] || value[config.i18n.defaultLocale]
+			])
+		);
+
+	return {
+		...config,
+		title: localize(config.title),
+		description: localize(config.description),
+		prologue: config.prologue !== undefined ? localize(config.prologue) : undefined
+	};
 }
 
 interface OAuthProviderOption {

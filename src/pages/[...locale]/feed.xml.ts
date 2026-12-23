@@ -22,8 +22,8 @@ export const GET: APIRoute = async ({ params }) => {
 
 	// Initialize feed with site metadata and configuration
 	const feed = new Feed({
-		title: config.title,
-		description: config.description,
+		title: config.title[language],
+		description: config.description[language],
 		author: config.author,
 		// Handle copyright based on license type - CC0 has special formatting
 		copyright:

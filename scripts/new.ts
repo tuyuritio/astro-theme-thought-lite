@@ -38,7 +38,7 @@ const CANCEL_MESSAGE = t("new.cancel");
 	path = join(path, contentType);
 
 	// Select language for the article (skip if single language mode)
-	let locale = config.i18n.defaultLocale;
+	let locale: (typeof config.i18n.locales)[number] = config.i18n.defaultLocale;
 	if (!monolocale) {
 		const selected = await select({
 			message: t("new.step.language"),

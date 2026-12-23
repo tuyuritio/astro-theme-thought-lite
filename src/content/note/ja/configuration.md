@@ -14,12 +14,12 @@ toc: true
 | 設定項目 | 型 | 説明 |
 |:- |:- |:- |
 | `site` | `string` | サイトの URL。 |
-| `title` | `string` | サイトのタイトル。 |
-| `prologue` | `string` | ホームページのキャッチコピー；`\n` での改行をサポート。 |
+| `title` | `string \| Record<locale, string>` | サイトのタイトル。 |
+| `prologue` | `string \| Record<locale, string>` | ホームページのキャッチコピー；`\n` での改行。 |
 | `author.name` | `string` | 著者名。 |
 | `author.email` | `string` | 著者のメールアドレス。 |
 | `author.link` | `string` | 著者の個人ホームページのリンク。 |
-| `description` | `string` | サイトの説明。 |
+| `description` | `string \| Record<locale, string>` | サイトの説明。 |
 | `copyright.type` | `CCLicenseType` | [クリエイティブ・コモンズ 4.0](https://creativecommons.org/chooser/) ライセンスタイプ。 |
 | `copyright.year` | `string` | 著作権年または年範囲。 |
 | `timezone` | `string` | サイトの表示タイムゾーン、[タイムゾーンリスト](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)を参照。 |

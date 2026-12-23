@@ -162,3 +162,25 @@ const fonts: Record<string, string> = {
   tlh: "https://....otf"
 };
 ```
+
+### 五、补充站点信息翻译
+
+如果 `site.config.ts` 中的 `title`、`prologue` 或 `description` 使用了按语言映射，请为新语言补充对应条目。
+
+## 站点信息国际化
+
+`site.config.ts` 中的 `title`、`prologue` 和 `description` 既支持纯字符串，也支持按语言映射的对象：
+
+```ts
+export default siteConfig({
+  title: "ThoughtLite",
+  prologue: {
+    en: "If you need a website\nthat loads fast and has great SEO, then Astro is for you.",
+    "zh-cn": "如果你需要一个\n加载迅速、SEO 友好的网站，Astro 正是为你准备的。"
+  },
+  description: {
+    en: "A modern Astro theme focused on content creation.",
+    "zh-cn": "一个专注于内容创作的现代 Astro 主题。"
+  }
+});
+```

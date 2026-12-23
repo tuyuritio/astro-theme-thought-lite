@@ -5,13 +5,21 @@ const env = import.meta.env ?? {};
 const config = siteConfig({
 	site: "https://thought-lite.ttio.workers.dev",
 	title: "ThoughtLite",
-	prologue: "If you need a website\nthat loads fast and has great SEO, then Astro is for you.",
+	prologue: {
+		en: "If you need a website\nthat loads fast and has great SEO, then Astro is for you.",
+		"zh-cn": "如果你需要一个\n加载迅速、SEO 友好的网站，Astro 正是为你准备的。",
+		ja: "高速に読み込まれ、優れた SEO を備えた\nウェブサイトが必要なら、Astro が最適です。"
+	},
 	author: {
 		name: "Your Name",
 		email: "hi@your.mail",
 		link: "https://your.website"
 	},
-	description: "A modern Astro theme focused on content creation.",
+	description: {
+		en: "A modern Astro theme focused on content creation.",
+		"zh-cn": "一个专注于内容创作的现代 Astro 主题。",
+		ja: "コンテンツ制作に特化したモダンな Astro テーマ。"
+	},
 	copyright: {
 		type: "CC BY-NC-ND 4.0",
 		year: "2026"

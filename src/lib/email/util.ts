@@ -38,7 +38,7 @@ export default async function sendEmail(
 	if (payload.html) {
 		payload.html = render("main", {
 			language: locale,
-			title: config.title,
+			title: config.title[locale],
 			site,
 			logo: new URL("/favicon-96x96.png", site),
 			body: payload.html,

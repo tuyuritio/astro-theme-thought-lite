@@ -162,3 +162,25 @@ const fonts: Record<string, string> = {
   tlh: "https://....otf"
 };
 ```
+
+### 5. サイト情報の翻訳を追加
+
+`site.config.ts` の `title`、`prologue`、`description` で言語ごとのマップを使用している場合は、新しい言語のエントリを追加してください。
+
+## サイト情報の多言語化
+
+`site.config.ts` の `title`、`prologue`、`description` は、通常の文字列または言語ごとのマップオブジェクトの両方に対応しています：
+
+```ts
+export default siteConfig({
+  title: "ThoughtLite",
+  prologue: {
+    en: "If you need a website\nthat loads fast and has great SEO, then Astro is for you.",
+    ja: "高速に読み込まれ、優れた SEO を備えた\nウェブサイトが必要なら、Astro が最適です。"
+  },
+  description: {
+    en: "A modern Astro theme focused on content creation.",
+    ja: "コンテンツ制作に特化したモダンな Astro テーマ。"
+  }
+});
+```

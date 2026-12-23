@@ -8,8 +8,8 @@ import "$styles/global.css";
 import "$styles/markdown.css";
 import "medium-zoom/dist/style.css";
 
-const { locale = config.i18n.defaultLocale, title: subtitle, description = config.description, article } = Astro.props;
-const title = config.title;
+const { locale = config.i18n.defaultLocale, title: subtitle, description = config.description[locale], article } = Astro.props;
+const title = config.title[locale];
 ---
 
 <script>

@@ -36,10 +36,11 @@ export async function getStaticPaths() {
  * GET handler that generates and returns the Open Graph image for a jotting.
  */
 export const GET: APIRoute = async ({ params, props }) => {
+	const locale = params.locale || config.i18n.defaultLocale;
 	const image = await graph({
-		locale: params.locale || config.i18n.defaultLocale,
+		locale,
 		type: props.type,
-		site: config.title,
+		site: config.title[locale],
 		author: config.author.name,
 		title: props.title,
 		time: props.time,
