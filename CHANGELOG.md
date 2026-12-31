@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.4.0...v1.4.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **script:** preserve timezone offset in generated timestamp ([7e73d1c](https://github.com/tuyuritio/astro-theme-thought-lite/commit/7e73d1c6550cf4e526b3caab3a3db928d20ef09f))
+
 ## [1.4.0](https://github.com/tuyuritio/astro-theme-thought-lite/compare/v1.3.3...v1.4.0) (2026-12-23)
 
 
