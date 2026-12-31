@@ -56,13 +56,12 @@ const CANCEL_MESSAGE = t("new.cancel");
 
 	// Generate timestamp in ISO format with timezone
 	let content = "";
-	const now = Temporal.Now.zonedDateTimeISO().toString({ smallestUnit: "second", timeZoneName: "never" });
-	const timestamp = new Date(now);
+	const timestamp = Temporal.Now.zonedDateTimeISO(config.timezone).toString({ smallestUnit: "second", timeZoneName: "never" }).replace("T", " ");
 
 	// Generate frontmatter metadata based on content type
 	let information: {
 		title?: string;
-		timestamp: Date;
+		timestamp: string;
 		series?: string;
 		tags?: string[];
 		description?: string;
@@ -77,7 +76,7 @@ const CANCEL_MESSAGE = t("new.cancel");
 
 		content += i18nit(locale, "script")("new.preface.start");
 		// Generate filename from timestamp (e.g., 1970-01-01-00-00-00.md)
-		path = join(path, `${now.substring(0, 19).replace(/[T:]/g, "-")}.md`);
+		path = join(path, `${timestamp.substring(0, 19).replace(/[\s:]/g, "-")}.md`);
 	} else {
 		// Note and Jotting require additional metadata
 		content += i18nit(locale, "script")("new.article.start");
@@ -205,8 +204,7 @@ const CANCEL_MESSAGE = t("new.cancel");
 		}
 	}
 
-	// Match Astro's YAML schema so timestamps remain dates and date-like text remains a string.
-	const frontmatter = stringify(information, { customTags: ["timestamp"] });
+	const frontmatter = stringify(information);
 	content = `---
 ${frontmatter}---
 
